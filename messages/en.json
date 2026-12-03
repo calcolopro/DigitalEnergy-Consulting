@@ -67,10 +67,10 @@
     "desc": "Digital products created, developed and managed by Digital Energy — from concept to international market."
   },
   "stats": {
-    "products": "Products",
+    "products": "Own products",
     "countries": "Countries",
-    "uptime": "Uptime",
-    "year": "Founded"
+    "year": "Founded",
+    "projects": "Projects since 2023"
   },
   "about": {
     "label": "About Us",
@@ -172,7 +172,7 @@
     }
   },
   "footer": {
-    "desc": "Digital innovation group. We create, develop and launch our own technology products.",
+    "desc": "Digital innovation group. We build custom software for businesses and launch our own technology products.",
     "nav": "Navigation",
     "connect": "Contact",
     "email": "Email",

@@ -40,9 +40,13 @@ export default function Footer() {
             <ul className="space-y-2.5">
               {PROJECTS.map(p => (
                 <li key={p.name}>
-                  <a href={p.href} target="_blank" rel="noopener noreferrer" className="link-nav">
-                    {p.name}
-                  </a>
+                  {p.internal ? (
+                    <Link href={p.href} className="link-nav">{p.name}</Link>
+                  ) : (
+                    <a href={p.href} target="_blank" rel="noopener noreferrer" className="link-nav">
+                      {p.name}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>

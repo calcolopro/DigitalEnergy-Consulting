@@ -67,10 +67,10 @@
     "desc": "Prodotti digitali creati, sviluppati e gestiti da Digital Energy — dal concept al mercato internazionale."
   },
   "stats": {
-    "products": "Prodotti",
+    "products": "Prodotti nostri",
     "countries": "Paesi",
-    "uptime": "Uptime",
-    "year": "Fondazione"
+    "year": "Fondazione",
+    "projects": "Progetti dal 2023"
   },
   "about": {
     "label": "Chi Siamo",
@@ -172,7 +172,7 @@
     }
   },
   "footer": {
-    "desc": "Gruppo di innovazione digitale. Creiamo, sviluppiamo e lanciamo prodotti tecnologici propri.",
+    "desc": "Gruppo di innovazione digitale. Sviluppiamo software su misura per aziende e lanciamo prodotti tecnologici nostri.",
     "nav": "Navigazione",
     "connect": "Contatti",
     "email": "Email",
