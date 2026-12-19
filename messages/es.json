@@ -185,10 +185,22 @@
     "contactRetry": "No consigo leer un teléfono o un correo. ¿Me lo escribes otra vez?",
     "errors": {
       "unavailable": "El asistente no está disponible en este momento. Escríbenos a {email}.",
-      "busy": "Hoy hemos recibido muchas solicitudes. Escríbenos a {email} y te respondemos.",
-      "limit": "Esta conversación ha llegado al límite de mensajes. Escríbenos a {email}.",
+      "busy": "Hoy hemos recibido muchas solicitudes y el asistente se ha detenido.",
+      "limit": "Esta conversación ha llegado al límite de mensajes.",
       "verification": "La comprobación no ha funcionado. Recarga la página e inténtalo de nuevo.",
       "generic": "Algo no ha funcionado. Inténtalo en un momento o escríbenos a {email}."
+    },
+    "form": {
+      "intro": "Déjanos tus datos y te contactamos nosotros.",
+      "name": "Nombre",
+      "phone": "Teléfono",
+      "email": "Correo",
+      "company": "Empresa (opcional)",
+      "message": "Mensaje (opcional)",
+      "hint": "Hace falta el nombre y un teléfono o un correo.",
+      "send": "Enviar",
+      "sending": "Enviando…",
+      "sent": "Recibido ✓ Te contactaremos."
     }
   },
   "projects": {

@@ -1,6 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk'
 import { jsonSchemaOutputFormat } from '@anthropic-ai/sdk/helpers/json-schema'
-import { checkLead, cleanMessage, ownerNotice, type Lead } from './lead.ts'
+import { checkForm, checkLead, cleanMessage, ownerNotice, type Lead } from './lead.ts'
 import { MODEL, OUTPUT_SCHEMA, SYSTEM } from './prompt.ts'
 
 /* Minimal shapes of the Cloudflare bindings we use, so the site needs no extra type package. */
@@ -204,20 +204,67 @@ export async function confirm(request: Request, env: Env): Promise<Response> {
   await env.DB.prepare('UPDATE conversations SET confirmed = 1 WHERE id = ?').bind(row.id).run()
   if (saved.meta.changes !== 1) return json({ thanks }) // a repeated click: already saved, already notified
 
-  // Telegram is only a notice. If it fails the request is still in the database, marked as not notified.
-  if (env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID) {
-    try {
-      const res = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: ownerNotice(lead, row.id.slice(0, 8), row.locale), disable_web_page_preview: true }),
-        signal: AbortSignal.timeout(8000),
-      })
-      if (res.ok) await env.DB.prepare('UPDATE leads SET notified = 1 WHERE conversation_id = ?').bind(row.id).run()
-      else console.error('chat: telegram refused the notice', res.status)
-    } catch (e) {
-      console.error('chat: telegram notice failed', String(e))
-    }
-  }
+  await notify(env, row.id, ownerNotice(lead, row.id.slice(0, 8), row.locale))
   return json({ thanks })
+}
+
+/** Telegram is only a notice. If it fails the request is still in the database, marked as not notified. */
+async function notify(env: Env & { DB: D1 }, key: string, text: string): Promise<void> {
+  if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) return
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text, disable_web_page_preview: true }),
+      signal: AbortSignal.timeout(8000),
+    })
+    if (res.ok) await env.DB.prepare('UPDATE leads SET notified = 1 WHERE conversation_id = ?').bind(key).run()
+    else console.error('chat: telegram refused the notice', res.status)
+  } catch (e) {
+    console.error('chat: telegram notice failed', String(e))
+  }
+}
+
+/**
+ * POST /api/chat/contact {id? | token, name, phone, email, company, message, locale} → {ok}.
+ * The form the page shows when the assistant cannot go on. No model call. A visitor who was
+ * already in a conversation sends its id (one request per conversation); anyone else passes
+ * Turnstile again and is held to the per-address and daily ceilings.
+ */
+export async function contact(request: Request, env: Env): Promise<Response> {
+  if (!sameOrigin(request)) return fail('forbidden', 403)
+  if (!env.DB || !env.TURNSTILE_SECRET_KEY) return fail('unavailable', 503)
+  const db = env as Env & { DB: D1; TURNSTILE_SECRET_KEY: string }
+  const b = await body(request)
+  const locale = LOCALES.includes(b?.locale as string) ? (b!.locale as string) : 'en'
+  const form = checkForm(b, locale)
+  if (!form.ok) return fail(form.reason === 'contact' ? 'contact' : 'bad_request', 400)
+  const { lead } = form
+  const lim = limits(env), day = today(), t = now()
+  const insert = 'INSERT OR IGNORE INTO leads (conversation_id, created_at, locale, language, name, contact, business, need, source, ip_hash, day)'
+
+  const row = b?.id ? await load(db, b.id) : null
+  let key: string
+  if (row) {
+    key = row.id
+    const saved = await db.DB.prepare(`${insert} VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'form', '', ?)`)
+      .bind(key, t, row.locale, lead.language, lead.name, lead.contact, lead.business, lead.need, day).run()
+    await db.DB.prepare('UPDATE conversations SET confirmed = 1 WHERE id = ?').bind(key).run()
+    if (saved.meta.changes !== 1) return json({ ok: true }) // this conversation already left a request
+  } else {
+    const token = typeof b?.token === 'string' ? b.token : ''
+    const ip = request.headers.get('cf-connecting-ip') ?? ''
+    if (!token || token.length > 4000 || !(await turnstile(db.TURNSTILE_SECRET_KEY, token, ip))) return fail('verification', 403)
+    const who = ip.includes(':') ? ip.split(':').slice(0, 4).join(':') : ip
+    const ipHash = await sha256(`${day}:${who}:${db.TURNSTILE_SECRET_KEY}`)
+    key = 'form-' + Array.from(crypto.getRandomValues(new Uint8Array(12)), x => x.toString(16).padStart(2, '0')).join('')
+    const saved = await db.DB.prepare(
+      `${insert} SELECT ?, ?, ?, ?, ?, ?, ?, ?, 'form', ?, ?
+       WHERE (SELECT COUNT(*) FROM leads WHERE source = 'form' AND ip_hash = ? AND day = ?) < ?
+         AND (SELECT COUNT(*) FROM leads WHERE source = 'form' AND day = ?) < ?`,
+    ).bind(key, t, locale, lead.language, lead.name, lead.contact, lead.business, lead.need, ipHash, day, ipHash, day, lim.ipDay, day, lim.day).run()
+    if (saved.meta.changes !== 1) return fail('busy', 429)
+  }
+  await notify(db, key, ownerNotice(lead, key.slice(0, 13), row?.locale ?? locale, 'form'))
+  return json({ ok: true })
 }

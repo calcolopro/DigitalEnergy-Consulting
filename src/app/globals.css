@@ -514,6 +514,14 @@ body {
 .cw-act button:disabled { opacity: 0.5; cursor: default; }
 .cw-act span { font-size: 13.5px; color: var(--ink-2); }
 .cw-act span.ok { color: var(--brand-ink); font-weight: 600; }
+.cw-fallback { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cw-fallback p, .cw-fallback textarea, .cw-fallback .cw-act { grid-column: 1 / -1; }
+.cw-fallback p { font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+.cw-fallback p.cw-err { color: var(--ink); font-weight: 500; }
+.cw-fallback input, .cw-fallback textarea { min-width: 0; font: inherit; font-size: 16px; color: var(--ink); background: var(--raised); border: 1px solid var(--hair-strong); border-radius: 8px; padding: 9px 11px; resize: none; }
+.cw-fallback input::placeholder, .cw-fallback textarea::placeholder { color: var(--ink-3); }
+.cw-fallback .cw-act { margin-top: 4px; }
+@media (max-width: 640px) { .cw-fallback { grid-template-columns: 1fr; } }
 .cw-foot { border-top: 1px solid var(--hair); padding: 10px 12px 12px; background: var(--raised); }
 .cw-note { margin: 0 2px 10px; font-size: 12px; line-height: 1.45; color: var(--ink-3); }
 .cw-note a { color: var(--ink-2); text-decoration: underline; }

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { DatabaseSync } from 'node:sqlite'
 import { checkLead, isContact, ownerNotice } from './lead.ts'
-import { confirm, message, start, type Env } from './handlers.ts'
+import { confirm, contact, message, start, type Env } from './handlers.ts'
 
 /* A real SQLite database behind the three D1 calls the handlers use, loaded from the real schema. */
 function d1() {
@@ -154,6 +154,42 @@ test('a new message withdraws the summary that was waiting', async () => {
   await say(id, 'il nome è sbagliato')
   assert.equal((await confirm(post('/api/chat/confirm', { id }), env)).status, 409)
   assert.equal(leads().length, 0)
+})
+
+const FORM = { name: 'Marta', phone: '+34 600 11 22 33', email: '', company: 'Barche SL', message: 'Chiamatemi', locale: 'it' }
+
+test('the fallback form saves a request for a conversation that hit its ceiling, with no model call', async () => {
+  env.CHAT_MAX_TURNS = '1'
+  const id = await open()
+  await say(id)
+  assert.equal((await say(id)).status, 429)
+  const calls = modelCalls
+  assert.equal((await contact(post('/api/chat/contact', { ...FORM, id }), env)).status, 200)
+  assert.equal((await contact(post('/api/chat/contact', { ...FORM, id }), env)).status, 200)
+  assert.equal(modelCalls, calls)
+  assert.equal(leads().length, 1)
+  assert.equal(leads()[0].source, 'form')
+  assert.equal(leads()[0].contact, '+34 600 11 22 33')
+  assert.equal(telegram.calls.length, 1)
+  assert.match(telegram.calls[0], /форма/)
+})
+
+test('the form without a conversation needs Turnstile and is held to three a day per address', async () => {
+  assert.equal((await contact(post('/api/chat/contact', FORM), env)).status, 403)
+  turnstileOk = false
+  assert.equal((await contact(post('/api/chat/contact', { ...FORM, token: 'x' }), env)).status, 403)
+  turnstileOk = true
+  for (let i = 0; i < 3; i++) assert.equal((await contact(post('/api/chat/contact', { ...FORM, token: 'x' }), env)).status, 200)
+  assert.equal((await contact(post('/api/chat/contact', { ...FORM, token: 'x' }), env)).status, 429)
+  assert.equal(leads().length, 3)
+})
+
+test('the form needs a name and a usable phone or email, and works without the model key', async () => {
+  const bare = { ...env, ANTHROPIC_API_KEY: undefined }
+  assert.equal((await contact(post('/api/chat/contact', { ...FORM, token: 'x', name: '' }), bare)).status, 400)
+  assert.equal((await contact(post('/api/chat/contact', { ...FORM, token: 'x', phone: '123' }), bare)).status, 400)
+  assert.equal((await contact(post('/api/chat/contact', { ...FORM, token: 'x', phone: '', email: 'marta@example.com' }), bare)).status, 200)
+  assert.equal(leads().length, 1)
 })
 
 test('the request is saved even when Telegram is down', async () => {

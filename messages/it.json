@@ -185,10 +185,22 @@
     "contactRetry": "Non riesco a leggere un numero di telefono o un'email. Me lo riscrivi?",
     "errors": {
       "unavailable": "L'assistente non è disponibile in questo momento. Scrivici a {email}.",
-      "busy": "Oggi abbiamo ricevuto molte richieste. Scrivici a {email} e ti rispondiamo noi.",
-      "limit": "Questa conversazione è arrivata al limite di messaggi. Scrivici a {email}.",
+      "busy": "Oggi abbiamo ricevuto molte richieste e l'assistente si è fermato.",
+      "limit": "Questa conversazione è arrivata al limite di messaggi.",
       "verification": "La verifica non è riuscita. Ricarica la pagina e riprova.",
       "generic": "Qualcosa non ha funzionato. Riprova tra poco, oppure scrivici a {email}."
+    },
+    "form": {
+      "intro": "Lasciaci i tuoi dati e ti ricontattiamo noi.",
+      "name": "Nome",
+      "phone": "Telefono",
+      "email": "Email",
+      "company": "Azienda (facoltativo)",
+      "message": "Messaggio (facoltativo)",
+      "hint": "Serve il nome e un telefono o un'email.",
+      "send": "Invia",
+      "sending": "Invio…",
+      "sent": "Ricevuto ✓ Ti contatteremo noi."
     }
   },
   "projects": {

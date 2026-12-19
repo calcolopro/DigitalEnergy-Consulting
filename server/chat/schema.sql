@@ -25,5 +25,8 @@ CREATE TABLE IF NOT EXISTS leads (
   contact         TEXT NOT NULL,
   business        TEXT NOT NULL,
   need            TEXT NOT NULL,
-  notified        INTEGER NOT NULL DEFAULT 0 -- 1 once the owner's Telegram notice was accepted
+  notified        INTEGER NOT NULL DEFAULT 0, -- 1 once the owner's Telegram notice was accepted
+  source          TEXT NOT NULL DEFAULT 'chat', -- 'chat', or 'form' when the visitor filled the fallback form
+  ip_hash         TEXT NOT NULL DEFAULT '',     -- only for 'form' requests sent without a conversation
+  day             TEXT NOT NULL DEFAULT ''      -- YYYY-MM-DD, UTC
 );

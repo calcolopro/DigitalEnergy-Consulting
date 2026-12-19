@@ -18,6 +18,7 @@ type Lead = Record<(typeof FIELDS)[number], string>
 type Line =
   | { id: number; kind: 'agent' | 'me' | 'error'; text: string }
   | { id: number; kind: 'lead'; lead: Lead; state: 'open' | 'saving' | 'saved' | 'stale' }
+  | { id: number; kind: 'form' }
 type ApiError = 'unavailable' | 'busy' | 'limit' | 'verification' | 'generic'
 
 declare global {
@@ -104,16 +105,16 @@ export default function Chat() {
   const fail = useCallback((kind: ApiError) => {
     add({ kind: 'error', text: t(`errors.${kind}`, { email: EMAIL }) })
     if (kind !== 'generic') setClosed('off')
+    // When a ceiling stops the assistant, the visitor can still leave their details in a short form.
+    if (kind === 'limit' || kind === 'busy') add({ kind: 'form' })
   }, [add, t])
 
-  /** Turnstile runs once, right before the first message leaves the page. */
-  const open = useCallback(async (): Promise<string | null> => {
-    if (conversation.current) return conversation.current
-    if (!SITE_KEY) { fail('unavailable'); return null }
+  /** One Turnstile check; resolves with a single-use token or throws. */
+  const verify = useCallback(async (): Promise<string> => {
     setVerifying(true)
     try {
       await loadTurnstile()
-      const token = await new Promise<string>((resolve, reject) => {
+      return await new Promise<string>((resolve, reject) => {
         if (!window.turnstile || !widget.current) return reject(new Error('turnstile'))
         // Every way the check can end settles the promise, so the chat can never hang on "checking".
         const stop = (fn: () => void) => { clearTimeout(timer); window.turnstile?.remove(id); fn() }
@@ -128,17 +129,40 @@ export default function Chat() {
           'expired-callback': no,
         })
       })
+    } finally {
+      setVerifying(false)
+    }
+  }, [])
+
+  /** Turnstile runs right before the first message leaves the page. */
+  const open = useCallback(async (): Promise<string | null> => {
+    if (conversation.current) return conversation.current
+    if (!SITE_KEY) { fail('unavailable'); return null }
+    let token: string
+    try { token = await verify() } catch { fail('verification'); return null }
+    try {
       const { ok, data } = await post('start', { token, locale })
       if (!ok || typeof data.id !== 'string') { fail(errorKind(data.error)); return null }
       conversation.current = data.id
       return data.id
     } catch {
-      fail('verification')
+      fail('generic')
       return null
-    } finally {
-      setVerifying(false)
     }
-  }, [fail, locale])
+  }, [fail, locale, verify])
+
+  /** The fallback form: saved by the server without the assistant. Returns an error key or null. */
+  const sendForm = useCallback(async (fields: Record<string, string>): Promise<'hint' | 'generic' | null> => {
+    try {
+      const id = conversation.current
+      const token = id ? undefined : await verify()
+      const { ok, data } = await post('contact', { ...fields, id, token, locale })
+      if (ok) { setClosed('done'); return null }
+      return data.error === 'contact' || data.error === 'bad_request' ? 'hint' : 'generic'
+    } catch {
+      return 'generic'
+    }
+  }, [locale, verify])
 
   const send = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -212,6 +236,8 @@ export default function Chat() {
               </div>
             )}
           </div>
+        ) : line.kind === 'form' ? (
+          <FallbackForm key={line.id} send={sendForm} />
         ) : (
           <div key={line.id} className={`cw-m ${line.kind}`}>{line.text}</div>
         ))}
@@ -240,6 +266,40 @@ export default function Chat() {
         </form>
       </div>
     </div>
+  )
+}
+
+const FORM_FIELDS = [['name', 'text', 'name'], ['phone', 'tel', 'tel'], ['email', 'email', 'email'], ['company', 'text', 'organization']] as const
+
+function FallbackForm({ send }: { send: (fields: Record<string, string>) => Promise<'hint' | 'generic' | null> }) {
+  const t = useTranslations('chat')
+  const [fields, setFields] = useState<Record<string, string>>({ name: '', phone: '', email: '', company: '', message: '' })
+  const [state, setState] = useState<'open' | 'sending' | 'sent'>('open')
+  const [error, setError] = useState<'hint' | 'generic' | null>(null)
+  const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setFields(f => ({ ...f, [k]: e.target.value }))
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (state !== 'open') return
+    if (!fields.name.trim() || (!fields.phone.trim() && !fields.email.trim())) { setError('hint'); return }
+    setState('sending'); setError(null)
+    const failed = await send(fields)
+    setError(failed); setState(failed ? 'open' : 'sent')
+  }
+
+  if (state === 'sent') return <div className="cw-sum"><div className="cw-act !mt-0"><span className="ok">{t('form.sent')}</span></div></div>
+  return (
+    <form className="cw-sum cw-fallback" onSubmit={submit} noValidate>
+      <p>{t('form.intro')}</p>
+      {FORM_FIELDS.map(([k, type, auto]) => (
+        <input key={k} type={type} autoComplete={auto} value={fields[k]} onChange={set(k)} maxLength={120} placeholder={t(`form.${k}`)} aria-label={t(`form.${k}`)} />
+      ))}
+      <textarea value={fields.message} onChange={set('message')} maxLength={1000} rows={2} placeholder={t('form.message')} aria-label={t('form.message')} />
+      {error && <p className="cw-err">{error === 'hint' ? t('form.hint') : t('errors.generic', { email: EMAIL })}</p>}
+      <div className="cw-act">
+        <button type="submit" className="go" disabled={state === 'sending'}>{state === 'sending' ? t('form.sending') : t('form.send')}</button>
+      </div>
+    </form>
   )
 }
 

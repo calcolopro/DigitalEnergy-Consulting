@@ -36,19 +36,32 @@ export function checkLead(raw: unknown): LeadCheck {
   return { ok: true, lead }
 }
 
+/**
+ * The fallback form, shown when the assistant cannot go on (a ceiling was reached).
+ * It becomes the same kind of record as a chat request.
+ */
+export function checkForm(raw: unknown, language: string): LeadCheck {
+  const r = (raw ?? {}) as Record<string, unknown>
+  const phone = clean(r.phone, 60), email = clean(r.email, 120)
+  const name = clean(r.name, 120)
+  if (!name || (!phone && !email)) return { ok: false, reason: 'missing' }
+  if ((phone && phone.replace(/\D/g, '').length < 7) || (email && !EMAIL.test(email))) return { ok: false, reason: 'contact' }
+  return { ok: true, lead: { name, contact: [phone, email].filter(Boolean).join(' · '), business: clean(r.company, 200), need: clean(r.message, MAX_MESSAGE), language } }
+}
+
 export function cleanMessage(value: unknown): string {
   if (typeof value !== 'string') return ''
   return value.replace(/[\u0000-\u0008\u000b-\u001f\u007f]+/g, ' ').trim().slice(0, MAX_MESSAGE)
 }
 
 /** Plain text on purpose: sent without a parse mode, so nothing a visitor types is read as markup. */
-export function ownerNotice(lead: Lead, ref: string, page: string): string {
+export function ownerNotice(lead: Lead, ref: string, page: string, source: 'chat' | 'form' = 'chat'): string {
   return [
-    'Ново запитване от сайта на Digital Energy',
+    source === 'form' ? 'Ново запитване от сайта на Digital Energy (форма)' : 'Ново запитване от сайта на Digital Energy',
     `Име: ${lead.name}`,
     `Контакт: ${lead.contact}`,
-    `Бизнес: ${lead.business}`,
-    `Какво му трябва: ${lead.need}`,
+    `Бизнес: ${lead.business || '—'}`,
+    `Какво му трябва: ${lead.need || '—'}`,
     `Език: ${lead.language || '?'} · страница /${page}`,
     `Номер: ${ref}`,
   ].join('\n')

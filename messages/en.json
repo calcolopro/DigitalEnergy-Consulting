@@ -185,10 +185,22 @@
     "contactRetry": "I can't read a phone number or an email there. Could you write it again?",
     "errors": {
       "unavailable": "The assistant is not available right now. Write to us at {email}.",
-      "busy": "We have had many requests today. Write to us at {email} and we will answer.",
-      "limit": "This conversation has reached its message limit. Write to us at {email}.",
+      "busy": "We have had many requests today and the assistant has stopped.",
+      "limit": "This conversation has reached its message limit.",
       "verification": "The check did not go through. Reload the page and try again.",
       "generic": "Something went wrong. Try again shortly, or write to us at {email}."
+    },
+    "form": {
+      "intro": "Leave your details and we will get back to you.",
+      "name": "Name",
+      "phone": "Phone",
+      "email": "Email",
+      "company": "Company (optional)",
+      "message": "Message (optional)",
+      "hint": "We need a name and a phone number or an email.",
+      "send": "Send",
+      "sending": "Sending…",
+      "sent": "Received ✓ We will contact you."
     }
   },
   "projects": {

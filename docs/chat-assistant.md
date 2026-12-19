@@ -21,12 +21,18 @@ phone/email/WhatsApp, and never gives prices or timelines.
    notice, **then** answers. The page prints "we will contact you" only on that answer.
    If Telegram fails the request stays saved with `notified = 0`.
 
+When a ceiling stops the assistant (the conversation's message limit, or the day's or month's
+limit), the page shows a short form instead: name, phone, email, optional company and message.
+`POST /api/chat/contact` saves it to `leads` with `source = 'form'` and sends the same Telegram
+notice. It makes no model call, so it works with the assistant's budget spent. A visitor without a
+conversation passes Turnstile again and is held to three forms a day per address.
+
 ## Where things are
 
 | What | Where |
 |---|---|
 | Browser side | `src/components/Chat.tsx` |
-| Routes | `functions/api/chat/{start,message,confirm}.ts` (Cloudflare Pages Functions) |
+| Routes | `functions/api/chat/{start,message,confirm,contact}.ts` (Cloudflare Pages Functions) |
 | Logic | `server/chat/handlers.ts`, `lead.ts`, `prompt.ts` |
 | Database schema | `server/chat/schema.sql` (D1) |
 | Tests | `npm test` (needs Node 22.18 or newer; runs against a real in-memory SQLite) |
