@@ -1,7 +1,8 @@
 # Chat with the AI assistant
 
-Status: **built, not live.** The page and the server code are in the repo; the
-chat answers "not available" until the Cloudflare side below is set up.
+Status: **built, not live.** On the branch `feat/home-system-chat` and its preview address;
+`main` and the public site still have the old contact form. What is set up in Cloudflare and
+what is missing: see "Cloudflare setup" below.
 
 The contact form is gone. Every "contact us" on the site leads to a text chat
 at the bottom of the home page (`#parla`) and on `/contatti`. The assistant
@@ -64,17 +65,31 @@ stop on money is still the spend limit on the Anthropic workspace.
 How long requests are kept, the notice under the chat (`chat.note`) and the new line in the
 privacy page are for the lawyer; the privacy page still describes the old form.
 
-## Cloudflare setup (each step needs the owner's yes)
+## Cloudflare setup
 
-1. D1 database, then `wrangler d1 execute <name> --remote --file server/chat/schema.sql`.
-2. Pages project → Settings → Bindings: D1 binding named `DB`.
-3. Turnstile widget for the site's domains. Site key → build variable
-   `NEXT_PUBLIC_TURNSTILE_SITE_KEY`; secret → `TURNSTILE_SECRET_KEY` (encrypted).
-4. Anthropic key in its own workspace with a monthly spend limit → `ANTHROPIC_API_KEY` (encrypted).
-5. Telegram: `TELEGRAM_BOT_TOKEN` (encrypted) and `TELEGRAM_CHAT_ID`. Optional: without them
-   requests are saved and nobody is notified.
+The Pages project `digitalenergy-consulting` is in the ory-x.com Cloudflare account
+(`b5c4324699ce68675380bd44c9898e23`), not in the digital.energy111 one.
 
-Without 1–4 the three routes answer `503 unavailable` and the page shows the email address.
+Done on 19.12.2026, for both the production and the preview environment:
+
+1. D1 database `de-site-chat` (WEUR, id `3c31a731-bc7e-4539-b76e-f236d46c7d48`) with
+   `server/chat/schema.sql` applied, bound to the project as `DB`.
+2. Turnstile widget `de-site-chat` for `digitalenergy.solutions` and
+   `digitalenergy-consulting.pages.dev`. Site key in the build variable
+   `NEXT_PUBLIC_TURNSTILE_SITE_KEY`; secret in `TURNSTILE_SECRET_KEY` (encrypted).
+3. `TELEGRAM_BOT_TOKEN` (encrypted): the bot is @DeWeb1_bot.
+
+Still missing:
+
+4. `TELEGRAM_CHAT_ID`: the owner's chat with the bot. Until it is set, requests are saved
+   and nobody is notified.
+5. `ANTHROPIC_API_KEY` (encrypted), from its own workspace with a monthly spend limit.
+   Until it is set the assistant answers `503 unavailable` and the page shows the email
+   address; the fallback form (`/api/chat/contact`) does not need it.
+
+Set a secret with:
+`CLOUDFLARE_ACCOUNT_ID=b5c4324699ce68675380bd44c9898e23 npx wrangler pages secret put <NAME> --project-name digitalenergy-consulting`
+(once more with `--env preview`). A change takes effect on the next deployment.
 
 ## Check after it goes live
 
