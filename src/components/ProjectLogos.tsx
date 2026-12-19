@@ -19,8 +19,17 @@ export const PROJECTS: Project[] = [
     href: 'https://www.ory-x.com',
     art: { ink: '/logos/oryx-ink.svg', paper: '/logos/oryx-paper.svg', height: 'h-[26px] md:h-[30px]' },
   },
-  { name: 'Eivi', href: 'https://holaeivi.com', type: { lead: 'Ei', mark: 'vi' } },
-  { name: 'Wood Design Ibiza', href: '/portfolio/wood-design', internal: true, type: { lead: 'Wood Design ', mark: 'Ibiza' } },
+  {
+    name: 'Eivi',
+    href: 'https://holaeivi.com',
+    art: { ink: '/logos/eivi-ink.svg', paper: '/logos/eivi-paper.svg', height: 'h-[30px] md:h-[34px]' },
+  },
+  {
+    name: 'Wood Design Ibiza',
+    href: '/portfolio/wood-design',
+    internal: true,
+    art: { ink: '/logos/wooddesign-ink.png', paper: '/logos/wooddesign-paper.png', height: 'h-[34px] md:h-[40px]' },
+  },
 ]
 
 export default function ProjectLogos({ items = PROJECTS }: { items?: Project[] }) {

@@ -18,6 +18,7 @@ export default function DotsField() {
     const GAP = 18
     let W = 0, H = 0, cols = 0, rows = 0, px = -9999, py = -9999, over = false, raf = 0, seen = true
     let heat = new Float32Array(0)
+    let tint: string[] = [], tintDark: boolean | null = null, last = 0
 
     const size = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -26,26 +27,39 @@ export default function DotsField() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       cols = Math.ceil(W / GAP) + 1; rows = Math.ceil(H / GAP) + 1
       heat = new Float32Array(cols * rows)
+      tintDark = null
     }
     const frame = (t: number) => {
       raf = 0
       if (!seen) return
+      // The slow wave needs no more than ~20 frames a second; under the pointer it runs at full rate.
+      if (!over && t - last < 48) { raf = requestAnimationFrame(frame); return }
+      last = t
       const dark = document.documentElement.classList.contains('dark')
-      const a = dark ? [214, 196, 85] : [168, 152, 31], b = dark ? [79, 217, 138] : [46, 169, 93]
+      if (dark !== tintDark) {
+        const a = dark ? [214, 196, 85] : [168, 152, 31], b = dark ? [79, 217, 138] : [46, 169, 93]
+        tint = Array.from({ length: cols }, (_, i) => {
+          const m = (i * GAP) / W
+          return `rgb(${Math.round(a[0] + (b[0] - a[0]) * m)},${Math.round(a[1] + (b[1] - a[1]) * m)},${Math.round(a[2] + (b[2] - a[2]) * m)})`
+        })
+        tintDark = dark
+      }
       ctx.clearRect(0, 0, W, H)
-      for (let j = 0; j < rows; j++) {
-        for (let i = 0; i < cols; i++) {
+      // Column by column, so the colour is set once per column and not once per dot.
+      for (let i = 0; i < cols; i++) {
+        ctx.fillStyle = tint[i]
+        for (let j = 0; j < rows; j++) {
           const x = i * GAP, y = j * GAP, k = j * cols + i
           let target = 0
           if (over) { const dx = x - px, dy = y - py, d2 = dx * dx + dy * dy; if (d2 < 52000) target = Math.exp(-d2 / 9000) }
           if (!still) target += 0.1 + 0.1 * Math.sin(x * 0.012 + y * 0.009 + t * 0.0009)
-          const h = (heat[k] += (target - heat[k]) * 0.12)
-          const m = x / W
-          ctx.fillStyle = `rgba(${Math.round(a[0] + (b[0] - a[0]) * m)},${Math.round(a[1] + (b[1] - a[1]) * m)},${Math.round(a[2] + (b[2] - a[2]) * m)},${Math.min(0.95, 0.1 + h * 0.9).toFixed(2)})`
+          const h = (heat[k] += (target - heat[k]) * (over ? 0.12 : 0.3))
+          ctx.globalAlpha = Math.min(0.95, 0.1 + h * 0.9)
           const s = 1.3 + h * 3.6, lift = h * 7
           ctx.fillRect(x - s / 2 - lift * 0.5, y - s / 2 - lift, s, s)
         }
       }
+      ctx.globalAlpha = 1
       if (!still || over) raf = requestAnimationFrame(frame)
     }
     const kick = () => { if (!raf) raf = requestAnimationFrame(frame) }
