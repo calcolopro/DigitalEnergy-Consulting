@@ -74,7 +74,7 @@ export default function Header() {
             <LanguageSelector />
           </div>
           <ThemeToggle />
-          <Link href="/contatti" className="btn btn-primary btn-sm hidden md:inline-flex">
+          <Link href="/#parla" className="btn btn-primary btn-sm hidden md:inline-flex">
             {t('contact')}
           </Link>
 
@@ -104,7 +104,7 @@ export default function Header() {
       {open && (
         <div className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto border-t border-hair bg-paper md:hidden">
           <div className="wrap flex flex-col gap-1 py-8">
-            {[...NAV, ['/contatti', 'contact'] as const].map(([href, key]) => (
+            {[...NAV, ['/#parla', 'contact'] as const].map(([href, key]) => (
               <Link
                 key={href}
                 href={href}

@@ -3,8 +3,9 @@
 Status: **ACTIVE** from the move off Vercel (decided 20.10.2026).
 
 The site is a plain static export (`output: 'export'` in `next.config.mjs`).
-No server, no middleware, no API routes, no environment variables. Anything
-that serves the `out/` folder serves the site.
+The pages need no server: anything that serves the `out/` folder serves them.
+The one server part is the chat (`functions/api/chat`, Cloudflare Pages
+Functions), with its own bindings and variables: see `docs/chat-assistant.md`.
 
 ## Cloudflare Pages project
 
@@ -19,7 +20,7 @@ Workers & Pages → Create → Pages → Connect to Git → `calcolopro/DigitalE
 | Root directory | (empty) |
 | Environment variable | `NODE_VERSION` = `20` |
 
-No other variables are needed.
+The pages need no other variables. The chat does: `docs/chat-assistant.md`.
 
 ## How URLs resolve
 

@@ -27,7 +27,7 @@ export default function Footer() {
           <div className="md:col-span-2">
             <p className="label mb-4">{t('nav')}</p>
             <ul className="space-y-2.5">
-              {([['/', 'home'], ['/portfolio', 'portfolio'], ['/about', 'about'], ['/contatti', 'contact']] as const).map(([href, key]) => (
+              {([['/', 'home'], ['/portfolio', 'portfolio'], ['/about', 'about'], ['/#parla', 'contact']] as const).map(([href, key]) => (
                 <li key={href}>
                   <Link href={href} className="link-nav">{nav(key)}</Link>
                 </li>

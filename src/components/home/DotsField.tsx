@@ -1,0 +1,71 @@
+'use client'
+
+import { useEffect, useRef } from 'react'
+
+/**
+ * A field of dots behind its parent section. They wake up under the pointer,
+ * gold on the left and green on the right, like the monogram.
+ */
+export default function DotsField() {
+  const ref = useRef<HTMLCanvasElement>(null)
+
+  useEffect(() => {
+    const cv = ref.current
+    const box = cv?.parentElement
+    const ctx = cv?.getContext('2d')
+    if (!cv || !box || !ctx) return
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const GAP = 18
+    let W = 0, H = 0, cols = 0, rows = 0, px = -9999, py = -9999, over = false, raf = 0, seen = true
+    let heat = new Float32Array(0)
+
+    const size = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      W = box.clientWidth; H = box.clientHeight
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr)
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      cols = Math.ceil(W / GAP) + 1; rows = Math.ceil(H / GAP) + 1
+      heat = new Float32Array(cols * rows)
+    }
+    const frame = (t: number) => {
+      raf = 0
+      if (!seen) return
+      const dark = document.documentElement.classList.contains('dark')
+      const a = dark ? [214, 196, 85] : [168, 152, 31], b = dark ? [79, 217, 138] : [46, 169, 93]
+      ctx.clearRect(0, 0, W, H)
+      for (let j = 0; j < rows; j++) {
+        for (let i = 0; i < cols; i++) {
+          const x = i * GAP, y = j * GAP, k = j * cols + i
+          let target = 0
+          if (over) { const dx = x - px, dy = y - py, d2 = dx * dx + dy * dy; if (d2 < 52000) target = Math.exp(-d2 / 9000) }
+          if (!still) target += 0.1 + 0.1 * Math.sin(x * 0.012 + y * 0.009 + t * 0.0009)
+          const h = (heat[k] += (target - heat[k]) * 0.12)
+          const m = x / W
+          ctx.fillStyle = `rgba(${Math.round(a[0] + (b[0] - a[0]) * m)},${Math.round(a[1] + (b[1] - a[1]) * m)},${Math.round(a[2] + (b[2] - a[2]) * m)},${Math.min(0.95, 0.1 + h * 0.9).toFixed(2)})`
+          const s = 1.3 + h * 3.6, lift = h * 7
+          ctx.fillRect(x - s / 2 - lift * 0.5, y - s / 2 - lift, s, s)
+        }
+      }
+      if (!still || over) raf = requestAnimationFrame(frame)
+    }
+    const kick = () => { if (!raf) raf = requestAnimationFrame(frame) }
+    const move = (e: PointerEvent) => { const q = box.getBoundingClientRect(); px = e.clientX - q.left; py = e.clientY - q.top; over = true; kick() }
+    const leave = () => { over = false }
+    const resize = () => { size(); kick() }
+    // Off screen the loop stops, so the page does not draw two canvases nobody sees.
+    const io = new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) kick() })
+
+    size(); kick(); io.observe(box)
+    box.addEventListener('pointermove', move)
+    box.addEventListener('pointerleave', leave)
+    window.addEventListener('resize', resize)
+    return () => {
+      cancelAnimationFrame(raf); io.disconnect()
+      box.removeEventListener('pointermove', move)
+      box.removeEventListener('pointerleave', leave)
+      window.removeEventListener('resize', resize)
+    }
+  }, [])
+
+  return <canvas ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />
+}

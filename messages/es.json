@@ -3,74 +3,198 @@
     "home": "Inicio",
     "portfolio": "Portfolio",
     "about": "Nosotros",
-    "contact": "Contacto"
+    "contact": "Habla con nosotros"
   },
   "hero": {
     "label": "Digital Energy",
     "title": "Creamos productos digitales que transforman mercados",
-    "desc": "Somos un grupo de innovacion digital. Disenamos, desarrollamos y lanzamos nuestras propias plataformas tecnologicas — del concepto al mercado.",
+    "desc": "Creamos agentes de IA que organizan tu negocio: reciben la solicitud, calculan el precio, cobran y avisan a tu equipo. Solos, a cualquier hora, en el idioma del cliente.",
     "cta1": "Nuestros Proyectos",
-    "cta2": "Contactanos"
+    "cta2": "Cuéntanos qué necesitas",
+    "lead": "El cliente escribe. El sistema hace el resto."
   },
-  "what": {
-    "label": "Que Hacemos",
-    "title": "No somos una consultora tradicional",
-    "desc": "Digital Energy identifica oportunidades de mercado, crea productos digitales y los lleva al éxito. Cada proyecto nace de nuestra visión y lo desarrolla internamente nuestro propio equipo.",
-    "items": {
-      "ideation": {
-        "title": "Ideacion y Estrategia",
-        "desc": "Identificamos brechas de mercado y desarrollamos conceptos de producto con modelos de negocio validados."
+  "system": {
+    "label": "Cómo funciona",
+    "title": "Una solicitud, todo el sistema en marcha",
+    "aria": "Esquema: cómo una solicitud recorre el sistema",
+    "client": {
+      "title": "El cliente",
+      "sub": "escribe por WhatsApp"
+    },
+    "team": {
+      "title": "Tu equipo, en el ordenador",
+      "sub": "lo ve todo y responde en persona cuando el cliente lo pide"
+    },
+    "owner": {
+      "title": "Tú, desde el móvil",
+      "sub": "todo el negocio en el bolsillo"
+    },
+    "assistant": "Asistente",
+    "langs": {
+      "it": "italiano",
+      "en": "inglés",
+      "es": "español",
+      "de": "alemán"
+    },
+    "panel": {
+      "title": "Reservas",
+      "sub": "hoy · se actualiza solo",
+      "requests": "solicitudes hoy",
+      "confirmed": "confirmadas",
+      "waiting": "en espera",
+      "paid": "pagada"
+    },
+    "phone": {
+      "title": "Mi negocio",
+      "requests": "solicitudes hoy",
+      "paid": "pagadas",
+      "now": "ahora",
+      "tabs": [
+        "Hoy",
+        "Solicitudes",
+        "Equipo",
+        "Más"
+      ]
+    },
+    "agentsLabel": "Agentes de IA",
+    "agentsSub": "trabajan día y noche, tú intervienes cuando quieres",
+    "agents": {
+      "talk": {
+        "t": "Asistente",
+        "d": "habla con el cliente"
       },
-      "development": {
-        "title": "Desarrollo y Tecnologia",
-        "desc": "Construimos plataformas SaaS, apps y soluciones de IA con tecnologías de vanguardia."
+      "lang": {
+        "t": "Idiomas",
+        "d": "responde en su idioma"
       },
-      "launch": {
-        "title": "Lanzamiento y Crecimiento",
-        "desc": "Llevamos productos al mercado con estrategias go-to-market, marketing digital y optimizacion continua."
+      "price": {
+        "t": "Precios y fechas",
+        "d": "calcula con tus reglas"
       },
-      "investment": {
-        "title": "Inversiones y Advisory",
-        "desc": "Asesoria estrategica para inversiones inmobiliarias, financiacion de proyectos y partnerships internacionales."
+      "pay": {
+        "t": "Pagos",
+        "d": "cobra en una página segura"
+      },
+      "disp": {
+        "t": "Asignación",
+        "d": "elige quién hace el servicio"
+      },
+      "note": {
+        "t": "Avisos",
+        "d": "avisa al equipo y al cliente"
+      },
+      "acc": {
+        "t": "Contabilidad",
+        "d": "facturas e informes para la gestoría"
+      }
+    },
+    "under": "Desde el ordenador, desde el móvil, desde donde quieras.",
+    "underSub": "El sistema trabaja solo. Tú entras cuando quieres.",
+    "tags": {
+      "boat": "Barco",
+      "transfer": "Traslado",
+      "car": "Coche",
+      "villa": "Villa"
+    },
+    "rows": {
+      "boat": "Day boat 12 m · sábado 10:00 · 6 personas",
+      "transfer": "Aeropuerto → San José · 14:30 · 5 personas",
+      "car": "SUV · 4 días · entrega en la villa",
+      "villa": "Villa con piscina · 12–19 julio · 8 huéspedes",
+      "transfer0": "Aeropuerto → Santa Eulalia · 12:10 · 3 personas",
+      "villa0": "Can Mar · 4 noches · 6 huéspedes",
+      "car0": "SUV · 3 días · entrega en el hotel"
+    },
+    "notes": {
+      "boat": {
+        "t": "Chárter el sábado",
+        "d": "10:00, 6 huéspedes. Patrón avisado."
+      },
+      "transfer": {
+        "t": "Nuevo traslado a las 14:30",
+        "d": "Aeropuerto, 5 personas. Conductor avisado."
+      },
+      "car": {
+        "t": "Entrega mañana 10:00",
+        "d": "SUV en la villa, 4 días. Equipo avisado."
+      },
+      "villa": {
+        "t": "Nueva reserva",
+        "d": "12–19 julio, 8 huéspedes. Personal avisado."
+      },
+      "transfer0": {
+        "t": "Traslado a las 12:10",
+        "d": "Aeropuerto, 3 personas. Conductor avisado."
+      },
+      "villa0": {
+        "t": "Llegada mañana",
+        "d": "Can Mar, 6 huéspedes. Personal avisado."
       }
     }
   },
-  "agents": {
-    "label": "Agentes IA",
-    "title": "Agentes IA ya en produccion",
-    "desc": "Construimos agentes que hacen un trabajo concreto dentro de una empresa: responder a clientes, vigilar un proceso, leer documentos. Primero los ponemos en nuestros propios productos, con trafico real, y solo despues se los proponemos a otros.",
+  "where": {
+    "label": "Qué construimos",
+    "title": "El mismo sistema, donde están tus clientes",
+    "tech": "Trabajamos con",
     "items": {
-      "a1": {
-        "title": "Responden a los clientes a cualquier hora",
-        "desc": "Un agente contesta por WhatsApp o en la web tambien de noche, en el idioma del cliente, y pasa la conversacion a una persona solo cuando hace falta de verdad."
+      "wa": {
+        "t": "WhatsApp",
+        "d": "El asistente responde, propone y reserva en el chat que tus clientes ya usan."
       },
-      "a2": {
-        "title": "Vigilan el proceso",
-        "desc": "Comprueban solos que cada pedido, reserva o entrega este cubierto. Si algo se queda sin asignar, avisan a la persona adecuada por Telegram, no a la manana siguiente."
+      "web": {
+        "t": "Página web",
+        "d": "Tu web, con reserva y pago. También Apple Pay y Google Pay."
       },
-      "a3": {
-        "title": "Leen los documentos por ti",
-        "desc": "Facturas, contratos, presupuestos: el agente los abre, saca los datos que importan y los escribe donde deben estar. Se acabo copiar a mano."
+      "ios": {
+        "t": "App para iPhone",
+        "d": "Tu app en App Store: para los clientes o para tu equipo."
       },
-      "a4": {
-        "title": "Trabajan dentro del software que ya tienes",
-        "desc": "Se conectan a tu gestion, a tu CRM o a la plataforma que usa tu equipo cada dia y se encargan de la parte repetitiva que nadie quiere hacer."
+      "android": {
+        "t": "App para Android",
+        "d": "La misma app en Google Play. Detrás, un solo sistema."
       }
+    }
+  },
+  "chat": {
+    "label": "Habla con nosotros",
+    "title": "Cuéntanos qué necesitas",
+    "desc": "Escribe aquí abajo: nuestro asistente de IA te hace unas preguntas y pasa tu solicitud al equipo.",
+    "aria": "Chat con el asistente de IA de Digital Energy",
+    "name": "Asistente Digital Energy",
+    "sub": "Responde en tu idioma",
+    "hello": "¡Hola! Soy el asistente de IA de Digital Energy. Creamos agentes de IA y sistemas que gestionan solicitudes, reservas y pagos por ti.",
+    "first": "¿A qué se dedica tu negocio?",
+    "note": "Estás escribiendo a una inteligencia artificial. Lo que escribes se procesa para responderte y se guarda como solicitud de contacto.",
+    "privacy": "Política de privacidad",
+    "placeholder": "Escribe un mensaje",
+    "send": "Enviar",
+    "inputLabel": "Tu mensaje",
+    "verifying": "Comprobando…",
+    "fields": {
+      "business": "Negocio",
+      "need": "Solicitud",
+      "name": "Nombre",
+      "contact": "Contacto"
     },
-    "proofLabel": "En produccion",
-    "proof": "Ibiza Amigo es nuestro agente en WhatsApp: cada dia habla con turistas reales en Ibiza, recomienda locales y barcos y pasa las reservas a los partners. No es una demo.",
-    "cta": "Hablemos de tu caso"
+    "confirm": "Confirmo",
+    "correct": "Corregir",
+    "correctHint": "Escribe aquí abajo qué hay que cambiar.",
+    "saving": "Guardando…",
+    "saved": "Solicitud registrada ✓",
+    "done": "Solicitud enviada",
+    "contactRetry": "No consigo leer un teléfono o un correo. ¿Me lo escribes otra vez?",
+    "errors": {
+      "unavailable": "El asistente no está disponible en este momento. Escríbenos a {email}.",
+      "busy": "Hoy hemos recibido muchas solicitudes. Escríbenos a {email} y te respondemos.",
+      "limit": "Esta conversación ha llegado al límite de mensajes. Escríbenos a {email}.",
+      "verification": "La comprobación no ha funcionado. Recarga la página e inténtalo de nuevo.",
+      "generic": "Algo no ha funcionado. Inténtalo en un momento o escríbenos a {email}."
+    }
   },
   "projects": {
     "label": "Nuestros Proyectos",
     "title": "Portfolio",
     "desc": "Productos digitales creados, desarrollados y gestionados por Digital Energy — del concepto al mercado internacional."
-  },
-  "stats": {
-    "products": "Productos propios",
-    "countries": "Países",
-    "year": "Fundación",
-    "projects": "Proyectos desde 2023"
   },
   "about": {
     "label": "Nosotros",
@@ -127,49 +251,10 @@
       }
     }
   },
-  "oryx_cta": {
-    "label": "Para empresas",
-    "title": "ORYX Partner ya esta' en App Store",
-    "desc": "La app para empresas con licencia VTC: vehiculos, conductores, reservas, hojas de ruta y cobros, desde el movil. Para tus conductores es gratis, sin limite.",
-    "button": "Ver en App Store"
-  },
   "cta": {
     "title": "Tienes un proyecto?",
     "desc": "Partnership, inversion o colaboracion tecnologica — estamos abiertos a explorar nuevas oportunidades.",
     "button": "Hablemos"
-  },
-  "contact": {
-    "label": "Contacto",
-    "pageTitle": "Hablemos",
-    "desc": "Siempre estamos abiertos a nuevas oportunidades de colaboracion, partnership e inversion.",
-    "email": "Email",
-    "response": "Respuesta",
-    "responseVal": "Dentro de 24 horas",
-    "location": "Sede",
-    "locationVal": "Europa",
-    "form": {
-      "name": "Nombre",
-      "namePh": "Tu nombre",
-      "email": "Email",
-      "emailPh": "tu@email.com",
-      "company": "Empresa",
-      "companyPh": "Empresa (opcional)",
-      "interest": "Interes",
-      "interestPh": "Selecciona",
-      "interests": {
-        "partnership": "Partnership",
-        "investment": "Inversion",
-        "tech": "Colaboracion Tecnologica",
-        "other": "Otro"
-      },
-      "message": "Mensaje",
-      "messagePh": "Cuentanos tu idea...",
-      "send": "Enviar",
-      "sending": "Enviando...",
-      "sent": "Enviado",
-      "sentDesc": "Te responderemos en 24 horas.",
-      "another": "Enviar otro"
-    }
   },
   "footer": {
     "desc": "Grupo de innovación digital. Desarrollamos software a medida para empresas y lanzamos nuestros propios productos tecnológicos.",
