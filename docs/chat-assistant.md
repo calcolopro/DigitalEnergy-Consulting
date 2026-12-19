@@ -62,8 +62,10 @@ stop on money is still the spend limit on the Anthropic workspace.
   empty row after 62 (`ROW_DAYS`), both when a new conversation starts.
 - `leads`: name, contact, business, need, language. Never deleted by the code.
 
-How long requests are kept, the notice under the chat (`chat.note`) and the new line in the
-privacy page are for the lawyer; the privacy page still describes the old form.
+The privacy, terms and cookie pages describe the chat since 19.12.2026 (who processes the
+messages, the 30 days, the assistant's answers not being an offer). The wording was written
+from the code and has not been reviewed by the lawyer. If what is stored or for how long changes
+here, those pages change in the same commit.
 
 ## Cloudflare setup
 

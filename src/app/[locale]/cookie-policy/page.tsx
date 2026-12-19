@@ -14,7 +14,7 @@ export default function CookiePolicyPage() {
           <AnimatedSection>
             <p className="label mb-3">LEGAL</p>
             <h1>{t('title')}</h1>
-            <p className="body-xs mt-3">{t('lastUpdate')}: 2025-01-01</p>
+            <p className="body-xs mt-3">{t('lastUpdate')}: 2026-12-19</p>
           </AnimatedSection>
         </div>
       </section>

@@ -19,11 +19,7 @@ export const PROJECTS: Project[] = [
     href: 'https://www.ory-x.com',
     art: { ink: '/logos/oryx-ink.svg', paper: '/logos/oryx-paper.svg', height: 'h-[26px] md:h-[30px]' },
   },
-  {
-    name: 'Ibiza Amigo',
-    href: 'https://ibizamigo.com',
-    art: { ink: '/logos/ibizamigo-ink.png', paper: '/logos/ibizamigo-paper.png', height: 'h-[24px] md:h-[27px]' },
-  },
+  { name: 'Eivi', href: 'https://holaeivi.com', type: { lead: 'Ei', mark: 'vi' } },
   { name: 'Wood Design Ibiza', href: '/portfolio/wood-design', internal: true, type: { lead: 'Wood Design ', mark: 'Ibiza' } },
 ]
 

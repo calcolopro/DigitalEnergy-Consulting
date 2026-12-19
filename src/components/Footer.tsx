@@ -63,7 +63,10 @@ export default function Footer() {
         <hr className="hair my-10" />
 
         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
-          <p className="body-xs">&copy; {new Date().getFullYear()} Digital Energy Ltd. {t('rights')}</p>
+          <p className="body-xs">
+            &copy; {new Date().getFullYear()} Digital Energy Ltd. {t('rights')}
+            <span className="mt-1 block">{t('company')}</span>
+          </p>
           <div className="flex flex-wrap gap-5">
             <Link href="/privacy" className="body-xs hover:text-ink">{t('privacy')}</Link>
             <Link href="/cookie-policy" className="body-xs hover:text-ink">Cookie</Link>

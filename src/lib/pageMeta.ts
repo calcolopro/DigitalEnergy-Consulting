@@ -13,10 +13,10 @@ type Copy = Record<string, { title: string; description: string }>
 
 export const PAGES: Record<string, Copy> = {
   '/portfolio': {
-    it: { title: 'Portfolio | Digital Energy', description: 'ORYX, Ibiza Amigo, Wood Design Ibiza e oltre 50 progetti dal 2023: software su misura, app e agenti AI.' },
-    en: { title: 'Portfolio | Digital Energy', description: 'ORYX, Ibiza Amigo, Wood Design Ibiza and 50+ projects since 2023: custom software, apps and AI agents.' },
-    es: { title: 'Portfolio | Digital Energy', description: 'ORYX, Ibiza Amigo, Wood Design Ibiza y más de 50 proyectos desde 2023: software a medida, apps y agentes con IA.' },
-    bg: { title: 'Портфолио | Digital Energy', description: 'ORYX, Ibiza Amigo, Wood Design Ibiza и 50+ проекта от 2023: софтуер по мярка, приложения и AI агенти.' },
+    it: { title: 'Portfolio | Digital Energy', description: 'ORYX, Eivi, Wood Design Ibiza e oltre 50 progetti dal 2023: software su misura, app e agenti AI.' },
+    en: { title: 'Portfolio | Digital Energy', description: 'ORYX, Eivi, Wood Design Ibiza and 50+ projects since 2023: custom software, apps and AI agents.' },
+    es: { title: 'Portfolio | Digital Energy', description: 'ORYX, Eivi, Wood Design Ibiza y más de 50 proyectos desde 2023: software a medida, apps y agentes con IA.' },
+    bg: { title: 'Портфолио | Digital Energy', description: 'ORYX, Eivi, Wood Design Ibiza и 50+ проекта от 2023: софтуер по мярка, приложения и AI агенти.' },
   },
   '/about': {
     it: { title: 'Chi siamo | Digital Energy', description: 'Digital Energy: software su misura per aziende e prodotti propri, tra Bulgaria e Spagna, dal 2023.' },
@@ -25,10 +25,10 @@ export const PAGES: Record<string, Copy> = {
     bg: { title: 'За нас | Digital Energy', description: 'Digital Energy: софтуер по мярка за бизнеса и собствени продукти, между България и Испания, от 2023.' },
   },
   '/contatti': {
-    it: { title: 'Contatti | Digital Energy', description: 'Raccontaci cosa fai e come lavori oggi: ti mostriamo una demo e prepariamo un preventivo.' },
-    en: { title: 'Contact | Digital Energy', description: 'Tell us what you do and how you work today: we show you a demo and prepare a quote.' },
-    es: { title: 'Contacto | Digital Energy', description: 'Cuéntanos qué haces y cómo trabajas hoy: te enseñamos una demo y te preparamos un presupuesto.' },
-    bg: { title: 'Контакти | Digital Energy', description: 'Разкажи ни какво правиш и как работиш днес: показваме демо и правим оферта.' },
+    it: { title: 'Contatti | Digital Energy', description: 'Raccontaci cosa ti serve: il nostro assistente AI ti fa qualche domanda e passa la richiesta al team.' },
+    en: { title: 'Contact | Digital Energy', description: 'Tell us what you need: our AI assistant asks a few questions and passes your request to the team.' },
+    es: { title: 'Contacto | Digital Energy', description: 'Cuéntanos qué necesitas: nuestro asistente de IA te hace unas preguntas y pasa tu solicitud al equipo.' },
+    bg: { title: 'Контакти | Digital Energy', description: 'Разкажи ни какво ти трябва: нашият AI асистент задава няколко въпроса и предава запитването на екипа.' },
   },
   '/portfolio/wood-design': {
     it: { title: 'Wood Design Ibiza — gestionale per falegnameria | Digital Energy', description: 'Preventivi, fatture, lavori, ore e spese di una falegnameria a Ibiza, dal telefono. Prova la demo dal vivo.' },

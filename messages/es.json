@@ -276,7 +276,8 @@
     "linkedin": "LinkedIn",
     "privacy": "Privacidad",
     "terms": "Terminos",
-    "rights": "Todos los derechos reservados."
+    "rights": "Todos los derechos reservados.",
+    "company": "Reg. 207588750 · IVA BG207588750 · ul. Lucien Schevalas 31A, 4000 Plovdiv, Bulgaria"
   },
   "cookies": {
     "message": "Usamos cookies tecnicas para el funcionamiento del sitio y cookies analiticas para mejorar tu experiencia.",
@@ -298,7 +299,7 @@
       },
       "thirdParty": {
         "title": "Cookies de Terceros",
-        "content": "El sitio puede usar servicios de terceros (Google Analytics) que instalan sus propias cookies."
+        "content": "Con tu consentimiento el sitio usa Google Analytics, que instala sus propias cookies. Cuando escribes en el chat, Cloudflare Turnstile comprueba que no se trata de un programa automático y puede usar cookies técnicas propias. Estos servicios tienen sus propios avisos de privacidad."
       },
       "manage": {
         "title": "Gestion de Cookies",
@@ -316,23 +317,27 @@
     "sections": {
       "intro": {
         "title": "Introduccion",
-        "content": "Digital Energy Ltd. protege tu privacidad."
+        "content": "El responsable del tratamiento es Digital Energy Ltd. (ЕООД), número de registro 207588750, ul. Lucien Schevalas 31A, 4000 Plovdiv, Bulgaria. Este aviso describe qué datos recogemos en este sitio y cómo los usamos."
       },
       "data": {
         "title": "Datos",
-        "content": "Solo recopilamos datos del formulario de contacto."
+        "content": "Asistente de IA: los mensajes que escribes en el chat y los datos que nos dejas (nombre, contacto — teléfono, correo o WhatsApp —, negocio y solicitud). Formulario breve en el chat: nombre, teléfono, correo, empresa y mensaje. Para evitar abusos guardamos una huella cifrada de tu dirección IP, que cambia cada día y no permite recuperar la dirección. Solo con tu consentimiento: estadísticas de navegación (Google Analytics)."
       },
       "purpose": {
         "title": "Finalidad",
-        "content": "Usamos los datos para responder consultas."
+        "content": "Usamos estos datos para responderte en el chat, para contactarte sobre tu solicitud y para proteger el sitio de abusos. Las respuestas del chat las genera un sistema de inteligencia artificial; quien te contacta después es una persona."
+      },
+      "recipients": {
+        "title": "Quién recibe los datos",
+        "content": "Los mensajes del chat los procesa Anthropic (modelo Claude) para generar las respuestas. El sitio y el archivo de solicitudes están alojados en Cloudflare, que también realiza la comprobación antibots (Turnstile). Un aviso con tu solicitud llega a nuestro equipo por Telegram. Las estadísticas, si las aceptas, las gestiona Google. Algunos de estos proveedores pueden tratar datos fuera de la Unión Europea."
       },
       "retention": {
         "title": "Retencion",
-        "content": "Los datos se conservan solo lo necesario."
+        "content": "El texto de la conversación se borra a los 30 días. La solicitud de contacto (nombre, contacto, negocio, solicitud) se conserva el tiempo necesario para gestionarla; puedes pedir su eliminación en cualquier momento."
       },
       "rights": {
         "title": "Derechos",
-        "content": "Contacta info@digitalenergy.solutions para acceso a tus datos."
+        "content": "Puedes pedir el acceso, la rectificación, la supresión o la limitación de tus datos, u oponerte a su tratamiento, escribiendo a info@digitalenergy.solutions. También puedes presentar una reclamación ante la autoridad de control: en Bulgaria, la Comisión de Protección de Datos Personales (CPDP)."
       },
       "contact": {
         "title": "Contacto",
@@ -346,7 +351,11 @@
     "sections": {
       "general": {
         "title": "General",
-        "content": "Sitio operado por Digital Energy Ltd."
+        "content": "Este sitio está gestionado por Digital Energy Ltd. (ЕООД), número de registro 207588750, ul. Lucien Schevalas 31A, 4000 Plovdiv, Bulgaria. Al usar este sitio aceptas estos términos."
+      },
+      "assistant": {
+        "title": "Asistente de IA",
+        "content": "El chat del sitio lo atiende un asistente de inteligencia artificial. Sus respuestas son informativas y pueden contener errores: no constituyen una oferta, un presupuesto ni un compromiso contractual. Los precios, plazos y condiciones solo los confirma por escrito una persona de Digital Energy."
       },
       "ip": {
         "title": "Propiedad Intelectual",

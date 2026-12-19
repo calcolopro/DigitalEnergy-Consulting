@@ -10,25 +10,25 @@ const META: Record<string, { title: string; description: string; ogLocale: strin
   it: {
     title: 'Digital Energy | Gruppo di innovazione digitale',
     description:
-      'Progettiamo, sviluppiamo e lanciamo prodotti digitali propri: ORYX, Ibiza Amigo, Wood Design Ibiza. E costruiamo agenti AI che lavorano dentro le aziende.',
+      'Progettiamo, sviluppiamo e lanciamo prodotti digitali propri: ORYX, Eivi, Wood Design Ibiza. E costruiamo agenti AI che lavorano dentro le aziende.',
     ogLocale: 'it_IT',
   },
   en: {
     title: 'Digital Energy | Digital innovation group',
     description:
-      'We design, build and launch our own digital products: ORYX, Ibiza Amigo, Wood Design Ibiza. And we build AI agents that do real work inside a business.',
+      'We design, build and launch our own digital products: ORYX, Eivi, Wood Design Ibiza. And we build AI agents that do real work inside a business.',
     ogLocale: 'en_US',
   },
   es: {
     title: 'Digital Energy | Grupo de innovación digital',
     description:
-      'Diseñamos, desarrollamos y lanzamos nuestros propios productos digitales: ORYX, Ibiza Amigo, Wood Design Ibiza. Y creamos agentes de IA que trabajan dentro de una empresa.',
+      'Diseñamos, desarrollamos y lanzamos nuestros propios productos digitales: ORYX, Eivi, Wood Design Ibiza. Y creamos agentes de IA que trabajan dentro de una empresa.',
     ogLocale: 'es_ES',
   },
   bg: {
     title: 'Digital Energy | Група за дигитални продукти',
     description:
-      'Проектираме, строим и пускаме собствени дигитални продукти: ORYX, Ibiza Amigo, Wood Design Ibiza. И правим AI агенти, които вършат истинска работа във фирмата.',
+      'Проектираме, строим и пускаме собствени дигитални продукти: ORYX, Eivi, Wood Design Ibiza. И правим AI агенти, които вършат истинска работа във фирмата.',
     ogLocale: 'bg_BG',
   },
 }
@@ -101,9 +101,12 @@ export default async function LocaleLayout({
     logo: 'https://digitalenergy.solutions/logo-de-colored.png',
     description: 'European digital innovation group. We design, develop and launch our own technology platforms.',
     foundingDate: '2023',
+    legalName: 'Digital Energy Ltd.',
+    vatID: 'BG207588750',
+    address: { '@type': 'PostalAddress', streetAddress: 'ul. Lucien Schevalas 31A', postalCode: '4000', addressLocality: 'Plovdiv', addressCountry: 'BG' },
     email: 'info@digitalenergy.solutions',
     sameAs: [],
-    knowsAbout: ['SaaS', 'Private Mobility', 'AI Agents', 'Business Management Software', 'Software Development'],
+    knowsAbout: ['SaaS', 'Booking Platforms', 'AI Agents', 'Business Management Software', 'Software Development'],
     makesOffer: [
       {
         '@type': 'Offer',
@@ -111,8 +114,8 @@ export default async function LocaleLayout({
           '@type': 'SoftwareApplication',
           name: 'ORYX',
           applicationCategory: 'TravelApplication',
-          operatingSystem: 'iOS',
-          description: 'Premium private mobility platform for luxury shuttle, chauffeur, security and yacht charter.',
+          operatingSystem: 'iOS, Android, Web',
+          description: 'Booking platform for Ibiza: transfers, boats, cars, villas and services. With ORYX Negocios, the office where local businesses and partners handle bookings, payments and documents.',
           url: 'https://ory-x.com',
         },
       },
@@ -120,10 +123,10 @@ export default async function LocaleLayout({
         '@type': 'Offer',
         itemOffered: {
           '@type': 'SoftwareApplication',
-          name: 'Ibiza Amigo',
+          name: 'Eivi',
           applicationCategory: 'TravelApplication',
-          description: 'AI assistant on WhatsApp for Ibiza — restaurants, clubs, boats, transfers and VIP services.',
-          url: 'https://ibizamigo.com',
+          description: 'AI assistant on WhatsApp for Ibiza: transfers, boats, villas, cars and restaurant tables, day and night.',
+          url: 'https://holaeivi.com',
         },
       },
       {

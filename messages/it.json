@@ -276,7 +276,8 @@
     "linkedin": "LinkedIn",
     "privacy": "Privacy",
     "terms": "Termini",
-    "rights": "Tutti i diritti riservati."
+    "rights": "Tutti i diritti riservati.",
+    "company": "Reg. 207588750 · P. IVA BG207588750 · ul. Lucien Schevalas 31A, 4000 Plovdiv, Bulgaria"
   },
   "cookies": {
     "message": "Utilizziamo cookie tecnici per garantire il funzionamento del sito e cookie analitici per migliorare la tua esperienza.",
@@ -298,7 +299,7 @@
       },
       "thirdParty": {
         "title": "Cookie di Terze Parti",
-        "content": "Il sito potrebbe utilizzare servizi di terze parti (Google Analytics) che installano propri cookie. Questi servizi hanno proprie informative sulla privacy."
+        "content": "Con il tuo consenso il sito usa Google Analytics, che installa propri cookie. Quando scrivi nella chat, Cloudflare Turnstile verifica che non si tratti di un programma automatico e può usare cookie tecnici propri. Questi servizi hanno proprie informative sulla privacy."
       },
       "manage": {
         "title": "Gestione dei Cookie",
@@ -316,23 +317,27 @@
     "sections": {
       "intro": {
         "title": "Introduzione",
-        "content": "Digital Energy Ltd. si impegna a proteggere la tua privacy. Questa informativa descrive come raccogliamo e utilizziamo i tuoi dati personali."
+        "content": "Il titolare del trattamento è Digital Energy Ltd. (ЕООД), numero di registro 207588750, ul. Lucien Schevalas 31A, 4000 Plovdiv, Bulgaria. Questa informativa descrive quali dati raccogliamo su questo sito e come li usiamo."
       },
       "data": {
         "title": "Dati Raccolti",
-        "content": "Raccogliamo solo i dati forniti volontariamente attraverso il form di contatto: nome, email, azienda e messaggio."
+        "content": "Assistente AI: i messaggi che scrivi nella chat e i dati che ci lasci (nome, contatto — telefono, email o WhatsApp —, attività e richiesta). Modulo breve nella chat: nome, telefono, email, azienda e messaggio. Per prevenire abusi salviamo un'impronta cifrata del tuo indirizzo IP, che cambia ogni giorno e non permette di risalire all'indirizzo. Solo con il tuo consenso: dati statistici di navigazione (Google Analytics)."
       },
       "purpose": {
         "title": "Finalita'",
-        "content": "Utilizziamo i tuoi dati esclusivamente per rispondere alle tue richieste."
+        "content": "Usiamo questi dati per risponderti nella chat, per ricontattarti sulla tua richiesta e per proteggere il sito da abusi. Le risposte della chat sono generate da un sistema di intelligenza artificiale; chi ti ricontatta è una persona."
+      },
+      "recipients": {
+        "title": "Chi riceve i dati",
+        "content": "I messaggi della chat sono elaborati da Anthropic (modello Claude) per generare le risposte. Il sito e l'archivio delle richieste sono ospitati da Cloudflare, che esegue anche il controllo anti-bot (Turnstile). Un avviso con la tua richiesta arriva al nostro team tramite Telegram. Le statistiche, se le accetti, sono gestite da Google. Alcuni di questi fornitori possono trattare i dati fuori dall'Unione Europea."
       },
       "retention": {
         "title": "Conservazione",
-        "content": "I dati vengono conservati solo per il tempo necessario a gestire la tua richiesta."
+        "content": "Il testo della conversazione viene cancellato dopo 30 giorni. La richiesta di contatto (nome, contatto, attività, richiesta) viene conservata per il tempo necessario a gestirla; puoi chiederne la cancellazione in qualsiasi momento."
       },
       "rights": {
         "title": "I Tuoi Diritti",
-        "content": "Puoi richiedere accesso, rettifica o cancellazione dei tuoi dati contattandoci a info@digitalenergy.solutions."
+        "content": "Puoi chiedere accesso, rettifica, cancellazione o limitazione dei tuoi dati, oppure opporti al trattamento, scrivendo a info@digitalenergy.solutions. Puoi anche presentare reclamo all'autorità di controllo: in Bulgaria la Commissione per la protezione dei dati personali (CPDP)."
       },
       "contact": {
         "title": "Contatti",
@@ -346,7 +351,11 @@
     "sections": {
       "general": {
         "title": "Informazioni Generali",
-        "content": "Questo sito e' gestito da Digital Energy Ltd. Utilizzando questo sito, accetti i presenti termini."
+        "content": "Questo sito è gestito da Digital Energy Ltd. (ЕООД), numero di registro 207588750, ul. Lucien Schevalas 31A, 4000 Plovdiv, Bulgaria. Utilizzando questo sito, accetti i presenti termini."
+      },
+      "assistant": {
+        "title": "Assistente AI",
+        "content": "La chat del sito è gestita da un assistente di intelligenza artificiale. Le sue risposte hanno scopo informativo e possono contenere errori: non costituiscono un'offerta, un preventivo né un impegno contrattuale. Prezzi, tempi e condizioni vengono confermati solo per iscritto da una persona di Digital Energy."
       },
       "ip": {
         "title": "Proprieta' Intellettuale",
