@@ -7,6 +7,7 @@ function apply(dark: boolean) {
   const el = document.documentElement
   el.classList.toggle('dark', dark)
   el.style.colorScheme = dark ? 'dark' : 'light'
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0B0E0D' : '#FFFFFF')
 }
 
 export default function ThemeToggle() {
@@ -14,20 +15,19 @@ export default function ThemeToggle() {
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
-    setDark(document.documentElement.classList.contains('dark'))
+    const el = document.documentElement
+    setDark(el.classList.contains('dark'))
     setReady(true)
 
-    // Follow the OS while the visitor has not made an explicit choice.
-    const mq = window.matchMedia('(prefers-color-scheme: dark)')
-    const onSystem = (e: MediaQueryListEvent) => {
+    // Changing the language re-renders <html> and drops the class; put it back before the next paint.
+    const keep = new MutationObserver(() => {
       let stored: string | null = null
       try { stored = localStorage.getItem(KEY) } catch {}
-      if (stored) return
-      apply(e.matches)
-      setDark(e.matches)
-    }
-    mq.addEventListener('change', onSystem)
-    return () => mq.removeEventListener('change', onSystem)
+      const want = stored !== 'light'
+      if (el.classList.contains('dark') !== want) apply(want)
+    })
+    keep.observe(el, { attributes: true, attributeFilter: ['class', 'style'] })
+    return () => keep.disconnect()
   }, [])
 
   const toggle = () => {

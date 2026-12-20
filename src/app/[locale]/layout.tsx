@@ -146,8 +146,7 @@ export default async function LocaleLayout({
     <html lang={locale} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
-        <meta name="theme-color" content="#0B0E0D" media="(prefers-color-scheme: dark)" />
+        <meta name="theme-color" content="#0B0E0D" />
       </head>
       <body>
         <script

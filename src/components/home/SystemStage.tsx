@@ -83,7 +83,7 @@ export default function SystemStage() {
     // The loop only runs while the diagram is on screen.
     const io = new IntersectionObserver(es => {
       const seen = es[0].isIntersecting
-      if (seen && !running) { running = true; later(() => run(1), 1800) }
+      if (seen && !running) { running = true; later(() => run(1), 300) }
       if (!seen && running) { running = false; timers.forEach(clearTimeout); timers = [] }
     }, { threshold: 0.15 })
     if (stage.current) io.observe(stage.current)

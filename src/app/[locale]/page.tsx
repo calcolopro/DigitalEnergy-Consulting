@@ -2,7 +2,6 @@
 
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/routing'
-import AnimatedSection from '@/components/AnimatedSection'
 import ProjectLogos from '@/components/ProjectLogos'
 import DotsField from '@/components/home/DotsField'
 import SystemStage from '@/components/home/SystemStage'
@@ -23,7 +22,7 @@ export default function HomePage() {
         <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full opacity-[0.16] blur-[120px]" style={glow} />
         <DotsField />
         <div className="wrap relative">
-          <AnimatedSection>
+          <div>
             <p className="label mb-5">{t('hero.label')}</p>
             <h1 className="display max-w-[16ch]">{t('hero.title')}</h1>
             <div className="rule-brand mt-7" />
@@ -32,7 +31,7 @@ export default function HomePage() {
               <Link href="/portfolio" className="btn btn-primary">{t('hero.cta1')}</Link>
               <a href="#parla" className="btn btn-outline">{t('hero.cta2')}</a>
             </div>
-          </AnimatedSection>
+          </div>
         </div>
       </section>
 
@@ -56,20 +55,20 @@ export default function HomePage() {
         {/* ===== WHERE WE BUILD ===== */}
         <section className="sec relative pb-0">
           <div className="wrap">
-            <AnimatedSection>
+            <div>
               <p className="label label-brand mb-2.5">{t('where.label')}</p>
               <h2 className="mb-8 max-w-[22ch]">{t('where.title')}</h2>
-            </AnimatedSection>
+            </div>
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {CHANNELS.map((key, i) => (
                 <li key={key} className="h-full">
-                  <AnimatedSection delay={i * 0.06} className="h-full">
+                  <div className="h-full">
                     <div className="card h-full">
                       <span className="step-num">{String(i + 1).padStart(2, '0')}</span>
                       <h3 className="mb-1 mt-2 font-display !text-[19px] tracking-[-0.02em]">{t(`where.items.${key}.t`)}</h3>
                       <p className="body-sm">{t(`where.items.${key}.d`)}</p>
                     </div>
-                  </AnimatedSection>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -87,7 +86,7 @@ export default function HomePage() {
         {/* ===== PROJECTS ===== */}
         <section className="sec relative pb-10 md:pb-14">
           <div className="wrap">
-            <AnimatedSection>
+            <div>
               <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
                 <div>
                   <p className="label mb-2">{t('projects.label')}</p>
@@ -96,7 +95,7 @@ export default function HomePage() {
                 <Link href="/portfolio" className="link">{t('about.more')} &rarr;</Link>
               </div>
               <ProjectLogos />
-            </AnimatedSection>
+            </div>
           </div>
         </section>
 

@@ -2,7 +2,6 @@
 
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/routing'
-import AnimatedSection from '@/components/AnimatedSection'
 
 const DEMO_URL = 'https://wood-design-demo.wood-design-ibiza.workers.dev'
 
@@ -20,7 +19,7 @@ export default function WoodDesignPage() {
         <div className="wrap">
           <div className="grid items-center gap-12 md:grid-cols-12">
             <div className="md:col-span-6">
-              <AnimatedSection>
+              <div>
                 <p className="label mb-3">{t('woodDesign.label')}</p>
                 <h1>{t('woodDesign.title')}</h1>
                 <div className="rule-brand mt-6" />
@@ -32,11 +31,11 @@ export default function WoodDesignPage() {
                     </li>
                   ))}
                 </ul>
-              </AnimatedSection>
+              </div>
             </div>
 
             <div className="md:col-span-6">
-              <AnimatedSection delay={0.1}>
+              <div>
                 <figure className="mx-auto w-full max-w-[340px]">
                   <p className="label label-brand mb-3 flex items-center gap-2">
                     <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-brand" />
@@ -62,7 +61,7 @@ export default function WoodDesignPage() {
                     </a>
                   </figcaption>
                 </figure>
-              </AnimatedSection>
+              </div>
             </div>
           </div>
         </div>
@@ -71,20 +70,20 @@ export default function WoodDesignPage() {
       {/* ===== FEATURES ===== */}
       <section className="sec border-t border-hair bg-surface">
         <div className="wrap">
-          <AnimatedSection>
+          <div>
             <p className="label mb-3">{t('woodDesign.featuresLabel')}</p>
             <h2 className="mb-10">{t('woodDesign.featuresTitle')}</h2>
-          </AnimatedSection>
+          </div>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {featureKeys.map((key, i) => (
               <li key={key}>
-                <AnimatedSection delay={i * 0.05}>
+                <div>
                   <div className="card h-full">
                     <span className="step-num">{String(i + 1).padStart(2, '0')}</span>
                     <h3 className="mb-2 mt-3">{t(`woodDesign.items.${key}.title`)}</h3>
                     <p className="body-sm">{t(`woodDesign.items.${key}.desc`)}</p>
                   </div>
-                </AnimatedSection>
+                </div>
               </li>
             ))}
           </ul>
@@ -94,19 +93,19 @@ export default function WoodDesignPage() {
       {/* ===== SIGNED ON EVERY DOCUMENT ===== */}
       <section className="sec-tight">
         <div className="wrap">
-          <AnimatedSection>
+          <div>
             <div className="grid gap-6 border-y border-hair py-10 md:grid-cols-12">
               <h2 className="md:col-span-5">{t('woodDesign.signTitle')}</h2>
               <p className="body md:col-span-7">{t('woodDesign.signDesc')}</p>
             </div>
-          </AnimatedSection>
+          </div>
         </div>
       </section>
 
       {/* ===== CTA ===== */}
       <section className="pb-20 md:pb-28">
         <div className="wrap">
-          <AnimatedSection>
+          <div>
             <div className="rounded-xl border border-hair bg-surface px-6 py-12 text-center md:px-12 md:py-16">
               <h2 className="mx-auto max-w-[22ch]">{t('woodDesign.ctaTitle')}</h2>
               <p className="body mx-auto mt-4 max-w-[52ch]">{t('woodDesign.ctaDesc')}</p>
@@ -120,7 +119,7 @@ export default function WoodDesignPage() {
               <p className="label mt-8">{t('woodDesign.pricing')}</p>
               <Link href="/contatti" className="btn btn-brand mt-8">{t('cta.button')} &rarr;</Link>
             </div>
-          </AnimatedSection>
+          </div>
         </div>
       </section>
     </>
