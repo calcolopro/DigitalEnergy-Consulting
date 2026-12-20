@@ -22,7 +22,10 @@ export default function DotsField() {
 
     const size = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      W = box.clientWidth; H = box.clientHeight
+      const w = box.clientWidth, h = box.clientHeight
+      // A phone fires resize every time its address bar slides; the box itself has not changed then.
+      if (w === W && h === H) return
+      W = w; H = h
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       cols = Math.ceil(W / GAP) + 1; rows = Math.ceil(H / GAP) + 1
@@ -44,11 +47,15 @@ export default function DotsField() {
         })
         tintDark = dark
       }
-      ctx.clearRect(0, 0, W, H)
+      // Only the rows near the screen are drawn: on a phone the field is several screens tall.
+      const top = -box.getBoundingClientRect().top
+      const j0 = Math.max(0, Math.floor((top - 240) / GAP)), j1 = Math.min(rows, Math.ceil((top + window.innerHeight + 240) / GAP))
+      if (j1 <= j0) { raf = requestAnimationFrame(frame); return }
+      ctx.clearRect(0, j0 * GAP - 12, W, (j1 - j0) * GAP)
       // Column by column, so the colour is set once per column and not once per dot.
       for (let i = 0; i < cols; i++) {
         ctx.fillStyle = tint[i]
-        for (let j = 0; j < rows; j++) {
+        for (let j = j0; j < j1; j++) {
           const x = i * GAP, y = j * GAP, k = j * cols + i
           let target = 0
           if (over) { const dx = x - px, dy = y - py, d2 = dx * dx + dy * dy; if (d2 < 52000) target = Math.exp(-d2 / 9000) }
