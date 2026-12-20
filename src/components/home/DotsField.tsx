@@ -1,19 +1,41 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 /**
  * A field of dots behind its parent section. They wake up under the pointer,
  * gold on the left and green on the right, like the monogram.
+ *
+ * On a phone there is no pointer and a canvas this tall stutters, so there the
+ * dots are plain CSS: a still layer, and bands of brighter dots whose opacity
+ * rolls down the page as a wave. Only opacity changes, so nothing is redrawn.
  */
+const TOUCH = '(hover: none), (max-width: 767px)'
+const BAND = 54 // three rows of dots
+
 export default function DotsField() {
   const ref = useRef<HTMLCanvasElement>(null)
+  const auto = useRef<HTMLDivElement>(null)
+  const [bands, setBands] = useState(0)
+
+  useEffect(() => {
+    const el = auto.current
+    const box = el?.parentElement
+    if (!el || !box || !window.matchMedia(TOUCH).matches) return
+    const count = () => setBands(Math.ceil(box.clientHeight / BAND))
+    // Off screen the wave is paused.
+    const io = new IntersectionObserver(es => el.classList.toggle('paused', !es[0].isIntersecting))
+    const ro = new ResizeObserver(count)
+    count(); io.observe(box); ro.observe(box)
+    return () => { io.disconnect(); ro.disconnect() }
+  }, [])
 
   useEffect(() => {
     const cv = ref.current
     const box = cv?.parentElement
-    const ctx = cv?.getContext('2d')
-    if (!cv || !box || !ctx) return
+    if (!cv || !box || window.matchMedia(TOUCH).matches) return
+    const ctx = cv.getContext('2d')
+    if (!ctx) return
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const GAP = 18
     let W = 0, H = 0, cols = 0, rows = 0, px = -9999, py = -9999, over = false, raf = 0, seen = true
@@ -88,5 +110,12 @@ export default function DotsField() {
     }
   }, [])
 
-  return <canvas ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />
+  return (
+    <>
+      <canvas ref={ref} aria-hidden="true" className="dots-canvas pointer-events-none absolute inset-0 h-full w-full" />
+      <div ref={auto} aria-hidden="true" className="dots-auto">
+        {Array.from({ length: bands }, (_, i) => <i key={i} style={{ top: i * BAND, animationDelay: `${-((bands - i) * 0.25) % 5}s` }} />)}
+      </div>
+    </>
+  )
 }
