@@ -105,7 +105,7 @@ export default function SystemStage() {
           <div className="sy-chat">
             {chat.map(m => m.card ? (
               <div key={m.id} className="sy-msg sy-card">
-                <div className="sy-card-top">{t(`tags.${m.card.key}`)}</div>
+                <img className="sy-card-top" src={`/home/${m.card.key}.jpg`} alt="" width={480} height={320} />
                 <div className="sy-card-body"><b>{m.card.ct}</b><span>{m.card.cs}</span></div>
               </div>
             ) : (
