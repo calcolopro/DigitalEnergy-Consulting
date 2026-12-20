@@ -103,7 +103,7 @@ export default async function LocaleLayout({
     foundingDate: '2023',
     legalName: 'Digital Energy Ltd.',
     vatID: 'BG207588750',
-    address: { '@type': 'PostalAddress', streetAddress: 'ul. Lucien Schevalas 31A', postalCode: '4000', addressLocality: 'Plovdiv', addressCountry: 'BG' },
+    address: { '@type': 'PostalAddress', addressLocality: 'Plovdiv', addressCountry: 'BG' },
     email: 'info@digitalenergy.solutions',
     sameAs: [],
     knowsAbout: ['SaaS', 'Booking Platforms', 'AI Agents', 'Business Management Software', 'Software Development'],
